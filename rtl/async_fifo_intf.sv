@@ -19,14 +19,22 @@ interface async_fifo_intf;
     logic empty;
     logic [DATA_WIDTH-1:0] data_out;
 
+    // DUT Signals
     modport DUT (
     input clk_wr, clk_rd, rst_n, wr_en, rd_en, data_in,
     output full, empty, data_out
     );
 
-    modport TB (
-        input full, empty, data_out,
-        output wr_en, rd_en, data_in, clk_rd, clk_wr, rst_n
+    // Write Signal
+    modport WR_TB (
+        input full, clk_wr, rst_n,
+        output wr_en, data_in
+    );
+
+    // Read Signals
+    modport RD_TB (
+        input empty, data_out, clk_rd, rst_n,
+        output rd_en
     );
 
 endinterface
